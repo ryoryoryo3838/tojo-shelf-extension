@@ -7,7 +7,7 @@ Tulips（筑波大学附属図書館の OPAC）で本のページを開くと「
 - 棚のデータは拡張機能の中に置きます。見ているページの内容はどこにも送りません。Tulips へ追加のアクセスもしません。
 - 新書の棚を開いたときだけ、実物の背表紙の画像を opencover から読みます。見えている本の ISBN が opencover に伝わります。
 - 棚の位置・並び順と、多くの請求記号は推定です。
-- ボタンは、書架のデータにある本がページの文字から1冊だけ見つかったときに、「ブックマーク追加」の隣に出ます。書誌ID（NCID）を先に見て、無ければ ISBN で探します。
+- ボタンは、[でんしとじょとしょ](https://tojo.miya-lis.net/)に並んでいる本がページの文字から1冊だけ見つかったときに、「ブックマーク追加」の隣に出ます。書誌ID（NCID）を先に見て、無ければ ISBN で探します。
 
 ## データを作る
 
@@ -18,7 +18,7 @@ cd <core>
 uv run python examples/tojo/import.py <cinii*.json のあるフォルダ> <作業フォルダ>
 uv run python -m tana all examples/tojo/library.json <作業フォルダ>
 cd <このリポジトリ>
-python3 make.py <core> <作業フォルダ>
+python3 make.py <core> <作業フォルダ> <でんしとじょとしょの index.html>
 ```
 
 ## ブラウザに入れる
