@@ -1,4 +1,0 @@
-# make.py が作る（CiNii Books のデータを含む）
-/extension/view/
-/extension/books.json
-__pycache__/

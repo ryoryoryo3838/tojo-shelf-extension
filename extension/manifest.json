@@ -1,15 +1,50 @@
 {
   "manifest_version": 3,
-  "name": "でんしとじょとしょ 棚ビュー",
-  "version": "0.1.0",
+  "name": "でんしとじょとしょ 本棚を見る",
+  "version": "0.2.0",
   "description": "Tulips の本のページから、図書館情報学図書館の棚（推定）を開く。非公式。",
   "content_scripts": [
-    { "matches": ["https://www.tulips.tsukuba.ac.jp/opac/*"], "js": ["find.js", "content.js"] }
+    {
+      "matches": [
+        "https://www.tulips.tsukuba.ac.jp/opac/*"
+      ],
+      "js": [
+        "find.js",
+        "content.js"
+      ]
+    }
   ],
   "web_accessible_resources": [
-    { "resources": ["books.json", "view.html"], "matches": ["https://www.tulips.tsukuba.ac.jp/*"] }
+    {
+      "resources": [
+        "view.html"
+      ],
+      "matches": [
+        "https://www.tulips.tsukuba.ac.jp/*"
+      ]
+    }
   ],
   "browser_specific_settings": {
-    "gecko": { "id": "tojo-shelf@miya-lis.net", "strict_min_version": "128.0", "data_collection_permissions": { "required": ["none"] } }
+    "gecko": {
+      "id": "tojo-shelf@miya-lis.net",
+      "strict_min_version": "128.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  },
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://tojo.miya-lis.net/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "scripts": [
+      "background.js"
+    ]
   }
 }

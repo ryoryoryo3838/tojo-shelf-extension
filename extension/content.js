@@ -1,6 +1,5 @@
-/* 書架にある本が1冊だけ見つかったページに、「本棚を見る」ボタンを出す（検索結果の一覧では出さない）。 */
-const api = globalThis.browser ?? chrome;
-let data = null, shown = '', timer = 0;
+/* でんしとじょとしょに並んでいる本が1冊だけ見つかったページに、「本棚を見る」ボタンを出す（検索結果の一覧では出さない）。 */
+let shown = '', timer = 0;
 
 const host = document.createElement('div'), root = host.attachShadow({ mode: 'closed' });
 root.innerHTML = `<style>
@@ -25,7 +24,7 @@ dialog.onclose = () => dialog.querySelector('iframe')?.remove();
 root.getElementById('open').onclick = () => {
   const frame = document.createElement('iframe');
   frame.title = '本棚';
-  frame.src = api.runtime.getURL('view.html') + '#' + shown;
+  frame.src = chrome.runtime.getURL('view.html') + '#' + shown;
   dialog.append(frame);
   dialog.showModal();
 };
@@ -60,9 +59,8 @@ function put() {
 }
 
 async function look() {
-  const text = document.body.innerText, { ncids, isbns } = idsIn(text);
-  if (!data && (ncids.length || isbns.length)) data = await (await fetch(api.runtime.getURL('books.json'))).json();
-  const found = data ? booksIn(text, data) : [];
+  const ids = idsIn(document.body.innerText);
+  const found = ids.ncids.length || ids.isbns.length ? await chrome.runtime.sendMessage(ids) : [];
   shown = found.length === 1 ? found[0] : '';
   if (!shown) { if (!dialog.open) host.remove(); }
   else if (!dialog.open) put();

@@ -15,10 +15,3 @@ function idsIn(text) {
   const isbns = (text.match(/(?<![\d-])\d(?:-?\d){8,11}-?[\dX](?![\dX-])/g) ?? []).map(isbn13).filter(Boolean);
   return { ncids: [...new Set(ncids)], isbns: [...new Set(isbns)] };
 }
-
-/** 書架にある本の NCID の列。NCID で見つかれば、ISBN は見ない。 */
-function booksIn(text, data) {
-  const { ncids, isbns } = idsIn(text);
-  const found = ncids.filter(id => Object.hasOwn(data.books, id));
-  return found.length ? found : [...new Set(isbns.filter(i => Object.hasOwn(data.isbns, i)).map(i => data.isbns[i]))];
-}
